@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: civil-court-case-api
+  datasource:
+    url: jdbc:h2:mem:courtdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    # Demo secret only. In a real deployment this comes from the environment.
+    secret: dMy+WZt+MZIqQNIWZlbkSSuCrmfqV4BmKnwNiXLFw0Om3dWT481M8wAaJySImsnyDafLulHEDG1KU2uwJWuU9A==
+    expiration-minutes: 60
+
+logging:
+  level:
+    org.springframework.security: INFO
