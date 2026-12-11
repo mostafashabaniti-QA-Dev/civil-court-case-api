@@ -7,6 +7,10 @@ A small REST API for civil case files, built to show security done properly rath
 decoratively: JWT authentication, four real roles, authorization enforced on the service layer,
 and an audit trail written inside the same transaction as the change it records.
 
+![The API driven from Swagger UI](docs/preview.gif)
+
+**[Full demo (MP4)](docs/demo.mp4)**
+
 ## What it does
 
 - A **citizen** files a case and can read only the cases they filed.
