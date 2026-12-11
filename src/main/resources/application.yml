@@ -22,7 +22,23 @@ spring:
 server:
   port: 8080
 
+# Generated OpenAPI document and the Swagger UI page that renders it.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+
 app:
+  # Header of the generated docs. Read by OpenApiConfig, so the wording can change
+  # without touching Java code.
+  openapi:
+    title: Civil Court Case API
+    description: Civil case files with JWT authentication, four roles and an audit trail.
+    version: 1.0.0
   jwt:
     # Demo secret only. In a real deployment this comes from the environment.
     secret: dMy+WZt+MZIqQNIWZlbkSSuCrmfqV4BmKnwNiXLFw0Om3dWT481M8wAaJySImsnyDafLulHEDG1KU2uwJWuU9A==

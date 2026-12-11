@@ -24,6 +24,7 @@ and an audit trail written inside the same transaction as the change it records.
 | Auth | JWT signed with HMAC-SHA512 (`jjwt` 0.12.7), BCrypt password hashing, stateless session |
 | Database | H2 in memory, schema in `schema.sql`, seed in `data.sql` |
 | Tests | JUnit 5, MockMvc, AssertJ |
+| Docs | springdoc-openapi 2.10.1, Swagger UI |
 | Build | Maven |
 
 ## Run it
@@ -81,6 +82,22 @@ and one already decided.
 Role checks live on the service methods with `@PreAuthorize`. Ownership checks (this citizen filed
 this case, this judge is assigned to this case) run inside the service, because they depend on the
 row, not only on the role. Controllers stay thin.
+
+## Explore the API in the browser
+
+With the app running, open <http://localhost:8080/swagger-ui.html>. The generated OpenAPI document
+is at <http://localhost:8080/v3/api-docs>. Only those docs paths are open without a token: every
+`/api/**` endpoint still needs a valid JWT, so a call your role may not make comes back as 403 from
+the page too.
+
+To call a protected endpoint from the page:
+
+1. Open **Authentication -> POST /api/auth/login**, choose *Try it out*, send a demo account such as
+   `{"username":"demo.clerk","password":"Demo#2026!"}`, and copy the `token` from the response.
+2. Click **Authorize** at the top of the page, paste the token, and authorize. Swagger UI then sends
+   `Authorization: Bearer <token>` on every call you make from the page.
+3. Pick any endpoint, *Try it out*, *Execute*. Try `GET /api/admin/users` with a clerk token to see
+   the role checks still answer 403.
 
 ## Endpoints
 
@@ -218,7 +235,9 @@ decision on the same case), 500.
    `UsernamePasswordAuthenticationToken` with `ROLE_*` authorities in the security context. A missing
    or broken token leaves the request anonymous.
 3. The filter chain is stateless (`SessionCreationPolicy.STATELESS`), CSRF is off because no cookie
-   session exists, and every path except `/api/auth/login` requires authentication.
+   session exists, and every path except `/api/auth/login` and the documentation paths
+   (`/v3/api-docs/**`, `/swagger-ui/**`, `/swagger-ui.html`) requires authentication. Only the docs
+   are opened up; every `/api/**` endpoint still needs a valid token.
 4. `@EnableMethodSecurity` plus `@PreAuthorize` on service methods enforces the role rules. Ownership
    rules (citizen owns the case, judge is assigned to it) are checked in the service against the row.
 5. The difference between 401 and 403 is kept deliberately: `RestAuthenticationEntryPoint` answers 401
